@@ -77,6 +77,52 @@ python3 scripts/colmap_to_json.py path/to/sparse_text_model --output outputs/mod
 - `images`: 画像名、クォータニオン、並進ベクトル、計算済みカメラ中心
 - `points3D`: 疎な3D点群、RGB、再投影誤差
 
+## COLMAPの導入
+
+まずはCLIで `colmap` が実行できる状態を作ります。
+
+```bash
+colmap --help
+```
+
+### Ubuntu / WSL
+
+最初はOSパッケージ版で十分です。
+
+```bash
+sudo apt update
+sudo apt install -y colmap
+colmap --help
+```
+
+Linuxのディストリビューション標準パッケージはCUDA非対応の場合があります。GPU/CUDAを使って高速化したい場合は、COLMAP公式ドキュメントの手順に沿ってソースビルドするか、公式Dockerイメージを使います。
+
+### macOS
+
+Homebrewを使います。
+
+```bash
+brew install colmap
+colmap --help
+```
+
+### Docker
+
+ローカル環境を汚したくない場合や、CUDA環境を切り分けたい場合はDockerを使います。
+
+```bash
+docker pull colmap/colmap
+docker run --rm colmap/colmap colmap --help
+```
+
+GPUを使う場合は、NVIDIA Container ToolkitなどのCUDA対応Docker環境が必要です。
+
+### 参考
+
+- [COLMAP Installation](https://colmap.github.io/install.html)
+- [COLMAP GitHub repository](https://github.com/colmap/colmap)
+- [COLMAP Docker image](https://hub.docker.com/r/colmap/colmap)
+
 ## ビューア
 
 `web/viewer.html` をブラウザで開くと、変換済みJSONを読み込んで点群とカメラ位置を確認できます。
