@@ -56,6 +56,10 @@ building-camera-localizer/
 │   ├── fixtures/
 │   │   └── colmap_text_model/
 │   └── test_colmap_to_json.py
+├── web/
+│   ├── viewer.html
+│   ├── viewer.js
+│   └── styles.css
 └── README.md
 ```
 
@@ -72,6 +76,21 @@ python3 scripts/colmap_to_json.py path/to/sparse_text_model --output outputs/mod
 - `cameras`: `cameras.txt` 由来のカメラ内部パラメータ
 - `images`: 画像名、クォータニオン、並進ベクトル、計算済みカメラ中心
 - `points3D`: 疎な3D点群、RGB、再投影誤差
+
+## ビューア
+
+`web/viewer.html` をブラウザで開くと、変換済みJSONを読み込んで点群とカメラ位置を確認できます。
+
+```text
+web/viewer.html
+```
+
+ビューアでは次の操作ができます。
+
+- JSONファイルを選択する
+- 点群とカメラ位置を表示する
+- Perspective / Top / Front / Sideを切り替える
+- Zoom、Yaw、Pitchを調整する
 
 ## 開発
 
