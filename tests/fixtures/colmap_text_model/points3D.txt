@@ -1,0 +1,3 @@
+# 3D point list with one line of data per point:
+# POINT3D_ID, X, Y, Z, R, G, B, ERROR, TRACK[]
+1 0.5 1.5 2.5 255 128 0 0.25 1 0 2 0

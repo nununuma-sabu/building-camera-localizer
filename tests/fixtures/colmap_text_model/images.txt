@@ -1,0 +1,7 @@
+# Image list with two lines of data per image:
+# IMAGE_ID, QW, QX, QY, QZ, TX, TY, TZ, CAMERA_ID, NAME
+# POINTS2D[] as (X, Y, POINT3D_ID)
+1 1 0 0 0 1 2 3 1 image_001.jpg
+10.0 20.0 1 30.0 40.0 -1
+2 0 0 0 1 4 5 6 1 image_002.jpg
+11.0 21.0 1
